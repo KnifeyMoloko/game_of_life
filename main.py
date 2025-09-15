@@ -6,7 +6,6 @@ Author: Maciej Cisowski
 """
 
 import logging
-import random
 from math import floor
 
 import pygame
@@ -21,8 +20,8 @@ def main():
     Main function.
     """
     # Grid setup
-    col = 64
-    row = 64
+    col = 32
+    row = 32
     grid = Grid(x_coord=col, y_coord=row)
     grid.randomize()
 
@@ -39,8 +38,7 @@ def main():
             if event.type == pygame.QUIT:  # pylint: disable=no-member
                 running = False
 
-        grid.update()
-        grid.randomize(seed=random.randint(1, 10))
+        # grid.randomize(seed=random.randint(1, 10))
         screen.fill("white")
 
         for index, item in enumerate(grid.arr):
@@ -56,11 +54,10 @@ def main():
                 border_radius=1,
             )
         pygame.display.flip()
-        clock.tick(1)
+        clock.tick(3)  # frames per-second
+        grid.update()
 
     pygame.quit()  # pylint: disable=no-member
-
-    LOGGER.info("\n\n%s\n", grid.arr)
 
 
 if __name__ == "__main__":
