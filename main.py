@@ -20,8 +20,8 @@ def main():
     Main function.
     """
     # Grid setup
-    col = 32
-    row = 32
+    col = 128
+    row = 128
     grid = Grid(x_coord=col, y_coord=row)
     grid.randomize()
 
